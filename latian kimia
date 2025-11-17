@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Situs Latihan Soal Kimia SMA</title>
+  <style>
+    :root{--accent:#2b6cb0;--bg:#0f1724;--card:#0b1320;--muted:#94a3b8}
+    *{box-sizing:border-box}
+    body{font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial; background:linear-gradient(180deg,#071025 0%, #081229 60%); color:#e6eef8; margin:0; padding:24px}
+    .container{max-width:1000px;margin:0 auto}
+    header{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+    h1{font-size:20px;margin:0}
+    p.lead{margin:0;color:var(--muted);font-size:13px}
+    .card{background:rgba(255,255,255,0.03);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6);}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:16px}
+    @media(max-width:880px){.grid{grid-template-columns:1fr}}
+    .question-area{min-height:240px}
+    .q-number{font-weight:600;color:var(--accent);}
+    .q-text{margin:8px 0 14px}
+    .choices{display:flex;flex-direction:column;gap:8px}
+    .choice{background:rgba(255,255,255,0.02);padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+    .choice:hover{transform:translateY(-2px);transition:all .12s}
+    .choice.correct{outline:2px solid rgba(34,197,94,0.18);background:rgba(34,197,94,0.06)}
+    .choice.wrong{outline:2px solid rgba(239,68,68,0.18);background:rgba(239,68,68,0.04)}
+    .meta{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+    .btn{background:var(--accent);border:none;color:white;padding:8px 12px;border-radius:8px;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+    .sidebar .section{margin-bottom:12px}
+    label.small{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+    input[type=number],select{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .score{font-size:14px;font-weight:700;color:#ffd166}
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+    .explanation{margin-top:12px;padding:10px;border-radius:8px;background:rgba(255,255,255,0.02);color:var(--muted)}
+    .top-controls{display:flex;gap:8px;align-items:center}
+    .small{font-size:13px;color:var(--muted)}
+    .q-indexes{display:flex;flex-wrap:wrap;gap:6px}
+    .q-pill{padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02);cursor:pointer;border:1px solid rgba(255,255,255,0.02)}
+    .q-pill.answered{background:rgba(34,197,94,0.06)}
+    .controls-row{display:flex;gap:8px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Situs Latihan Soal Kimia SMA</h1>
+        <p class="lead">Latihan soal multiple-choice bertema Kimia SMA. Klik jawaban untuk mendapat skor & penjelasan.</p>
+      </div>
+      <div style="margin-left:auto" class="top-controls">
+        <button id="btn-reset" class="btn ghost">Reset</button>
+        <button id="btn-export" class="btn">Export JSON</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section>
+        <div class="card question-area">
+          <div><span class="q-number">Soal <span id="currentIndex">1</span> / <span id="totalCount">1</span></span></div>
+          <div class="q-text" id="qText">Memuat soal...</div>
+
+          <div class="choices" id="choices"></div>
+
+          <div class="meta">
+            <div class="small">Waktu: <span id="timer">—</span></div>
+            <div>
+              <button id="btn-show-answer" class="btn ghost">Tunjukkan Jawaban</button>
+              <button id="btn-next" class="btn">Soal Berikutnya</button>
+            </div>
+          </div>
+
+          <div id="explanation" class="explanation" style="display:none"></div>
+        </div>
+
+        <div style="margin-top:12px;" class="card controls-row">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <label class="small">Acak soal</label>
+            <input type="checkbox" id="shuffleToggle" checked />
+            <label class="small">Jumlah soal</label>
+            <input type="number" id="numQuestions" min="1" max="50" value="10" style="width:78px" />
+            <button id="btn-start" class="btn">Mula
